@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Bloggy — Briefing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg-0: oklch(12% 0.01 270);
+    --bg-1: oklch(15% 0.01 270);
+    --bg-2: oklch(18% 0.01 270);
+    --bg-3: oklch(22% 0.01 270);
+    --border: oklch(26% 0.01 270);
+    --t1: oklch(97% 0.01 270);
+    --t2: oklch(75% 0.01 270);
+    --t3: oklch(55% 0.01 270);
+    --accent: oklch(72% 0.18 270);
+    --accent2: oklch(72% 0.18 320);
+    --ui: "Inter Tight", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; background:var(--bg-0); color:var(--t1); font-family:var(--ui); }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 64px 32px 120px; }
+
+  .eyebrow { font-family:var(--mono); font-size:11px; color:var(--t3); letter-spacing:2px; text-transform:uppercase; margin-bottom:16px; }
+  h1 { font-size: 64px; font-weight: 700; letter-spacing: -1.5px; line-height:1.02; margin:0 0 20px; }
+  h1 .grad { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lede { font-size:18px; color:var(--t2); max-width:680px; line-height:1.55; text-wrap:pretty; margin-bottom:40px; }
+
+  .meta { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:48px; }
+  .chip { padding:6px 12px; border:1px solid var(--border); border-radius:999px; font-family:var(--mono); font-size:11px; color:var(--t2); background:var(--bg-1); }
+
+  .grid { display:grid; grid-template-columns: repeat(2, 1fr); gap:18px; margin-bottom:56px; }
+  .card { padding:28px; border:1px solid var(--border); background:var(--bg-1); border-radius:14px; text-decoration:none; color:inherit; display:flex; flex-direction:column; gap:8px; transition: background .15s, border-color .15s, transform .15s; position:relative; overflow:hidden; }
+  .card:hover { background:var(--bg-2); border-color: oklch(40% 0.10 270); }
+  .card .big { font-size:22px; font-weight:600; letter-spacing:-0.3px; }
+  .card .sub { color:var(--t2); font-size:14px; line-height:1.5; }
+  .card .tag { font-family:var(--mono); font-size:10px; color:var(--t3); letter-spacing:1.5px; text-transform:uppercase; }
+  .card.primary { background: linear-gradient(135deg, oklch(25% 0.08 270), oklch(22% 0.10 320)); border-color: oklch(40% 0.15 290); }
+  .card.primary::before { content:''; position:absolute; inset:0; background: radial-gradient(60% 50% at 90% 0%, oklch(72% 0.18 320 / 0.15), transparent 60%); pointer-events:none; }
+  .card .arrow { margin-top:6px; font-family:var(--mono); font-size:13px; color:var(--t2); }
+  .card:hover .arrow { color: var(--t1); }
+
+  .toc { margin-top: 56px; }
+  .toc h2 { font-size:14px; font-family:var(--mono); color:var(--t3); letter-spacing:2px; text-transform:uppercase; margin:0 0 16px; font-weight:500; }
+  .toc ol { list-style:none; padding:0; margin:0; columns:2; column-gap:40px; }
+  .toc li { padding:10px 0; border-bottom:1px solid var(--bg-1); color:var(--t2); font-size:14px; break-inside:avoid; display:flex; gap:12px; }
+  .toc li .n { font-family:var(--mono); color:var(--t3); font-size:11px; width:28px; flex-shrink:0; padding-top:2px; }
+
+  .foot { margin-top:72px; padding-top:32px; border-top:1px solid var(--bg-1); color:var(--t3); font-size:13px; font-family:var(--mono); display:flex; justify-content:space-between; }
+  .foot span b { color: var(--t2); font-weight:500; }
+
+  @media (max-width:720px) {
+    h1 { font-size:44px; }
+    .grid { grid-template-columns:1fr; }
+    .toc ol { columns:1; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Briefing · v0.1 · April 2026</div>
+  <h1>Bloggy — a task manager with <span class="grad">a pulse.</span></h1>
+  <p class="lede">A Flutter, Android-first, local-first task manager that fuses Todoist's structure, Notion's flexibility, and a custom Goal Counter mechanic — wrapped in gamification that feels earned, not gimmicky. This is the full technical and front-end briefing for an AI coding agent.</p>
+
+  <div class="meta">
+    <span class="chip">Android-first</span>
+    <span class="chip">Flutter + Riverpod + Drift</span>
+    <span class="chip">Op-log + Yjs CRDT sync</span>
+    <span class="chip">Supabase + Rust hub</span>
+    <span class="chip">Dark-canonical</span>
+    <span class="chip">~26-week v1.0</span>
+  </div>
+
+  <div class="grid">
+    <a class="card primary" href="BLOGGY_SPEC.md">
+      <div class="tag">Primary deliverable</div>
+      <div class="big">BLOGGY_SPEC.md</div>
+      <div class="sub">The full ~60kb briefing: vision, data model, Goal Counter reasoning, gamification, local-first architecture, sync &amp; collaboration, backend, Flutter architecture, design language, screen inventory, component library, animation spec, platform deltas, phases, open questions. Markdown — drop straight into Cursor / Claude Code.</div>
+      <div class="arrow">Open markdown  →</div>
+    </a>
+    <a class="card" href="Mockups.html">
+      <div class="tag">Visual reference</div>
+      <div class="big">Mockups.html</div>
+      <div class="sub">Seven hi-fi Android screens on a panning canvas: Today, Project, Task detail, Goal Success, Command Palette, Quick Capture, Me. Each anchored by a sticky note calling out the key interaction beat and pointing at the relevant spec section.</div>
+      <div class="arrow">Open canvas  →</div>
+    </a>
+  </div>
+
+  <div class="toc">
+    <h2>What's inside the spec</h2>
+    <ol>
+      <li><span class="n">§1</span> Product vision &amp; principles</li>
+      <li><span class="n">§2</span> Personas &amp; primary jobs</li>
+      <li><span class="n">§3</span> Information architecture</li>
+      <li><span class="n">§4</span> Data model</li>
+      <li><span class="n">§5</span> Goal Counter — behavioral spec</li>
+      <li><span class="n">§6</span> Gamification spec</li>
+      <li><span class="n">§7</span> Local-first architecture</li>
+      <li><span class="n">§8</span> Sync &amp; collaboration</li>
+      <li><span class="n">§9</span> Backend</li>
+      <li><span class="n">§10</span> Flutter architecture</li>
+      <li><span class="n">§11</span> Design language (tokens)</li>
+      <li><span class="n">§12</span> Screen inventory &amp; flows</li>
+      <li><span class="n">§13</span> Component library</li>
+      <li><span class="n">§14</span> Animation &amp; micro-interaction</li>
+      <li><span class="n">§15</span> Interaction patterns</li>
+      <li><span class="n">§16</span> Platform adaptations</li>
+      <li><span class="n">§17</span> Open questions (15 flags)</li>
+      <li><span class="n">§18</span> Build phases (solo, 26 wks)</li>
+    </ol>
+  </div>
+
+  <div class="foot">
+    <span><b>Status</b> · opinionated draft, 15 open decisions flagged inline</span>
+    <span><b>Format</b> · markdown + HTML mockups</span>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Bloggy — Hi-fi mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  html, body { margin:0; padding:0; background:#f0eee9; }
+  body { font-family: "Inter Tight", system-ui, sans-serif; }
+  /* Approximate Geist via Inter Tight; approximate Geist Mono via JetBrains Mono */
+  @font-face { font-family: 'Geist'; src: local('Inter Tight'); font-display: swap; }
+  @font-face { font-family: 'Geist Mono'; src: local('JetBrains Mono'); font-display: swap; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="mockups/_components.jsx"></script>
+<script type="text/babel" src="mockups/_screens.jsx"></script>
+
+<script type="text/babel">
+function App() {
+  return (
+    <DesignCanvas>
+      <div style={{padding:'20px 60px 0',maxWidth:1400}}>
+        <div style={{fontFamily:'"Inter Tight", sans-serif',fontSize:42,fontWeight:700,letterSpacing:-0.8,color:'rgba(40,30,20,0.9)',marginBottom:6}}>Bloggy — hi-fi mockups</div>
+        <div style={{fontFamily:'"Inter Tight", sans-serif',fontSize:15,color:'rgba(60,50,40,0.7)',maxWidth:720,textWrap:'pretty',marginBottom:8}}>
+          Android-first. Dark-canonical. Linear skeleton × Arc accents × Reminders posture. Every project owns one <b>accentHue</b> — all of its contextual color derives from it. Mockups below pair each key screen with a sticky note calling out the key interaction beat.
+        </div>
+      </div>
+
+      <DCSection title="1 · Primary flow" subtitle="Today → Project → Task detail" gap={72}>
+        <DCArtboard label="01 · Today — daily ring, streak, segmented control">
+          <ScreenToday/>
+        </DCArtboard>
+        <DCArtboard label="02 · Project — List view, presence, accent hue">
+          <ScreenProject/>
+        </DCArtboard>
+        <DCArtboard label="03 · Task detail — blocks, goal, sticky action bar">
+          <ScreenTaskDetail/>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection title="2 · Hero moments" subtitle="The emotional peaks of the app" gap={72}>
+        <DCArtboard label="04 · Goal success — medallion, stats, continue">
+          <ScreenGoalSuccess/>
+        </DCArtboard>
+        <DCArtboard label="05 · Command palette — Linear-style, keyboard-first">
+          <ScreenPalette/>
+        </DCArtboard>
+        <DCArtboard label="06 · Quick capture — token parser, chips">
+          <ScreenCapture/>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection title="3 · Gamification surface" subtitle="Opt-in to see; ambient otherwise" gap={72}>
+        <DCArtboard label="07 · Me — Level, achievements grid">
+          <ScreenMe/>
+        </DCArtboard>
+        <div style={{width:520,padding:24,background:'#1a1922',borderRadius:18,color:'oklch(97% 0.01 270)',fontFamily:'"Inter Tight", sans-serif',border:'1px solid oklch(26% 0.01 270)'}}>
+          <div style={{fontFamily:'"JetBrains Mono", monospace',fontSize:11,color:'oklch(55% 0.01 270)',letterSpacing:1,textTransform:'uppercase',marginBottom:8}}>Accent-hue system</div>
+          <div style={{fontSize:18,fontWeight:600,marginBottom:16,letterSpacing:-0.3}}>One number per project.</div>
+          <div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:12,marginBottom:16}}>
+            {[220,150,60,300,25,270,180,340].map(h=>(
+              <div key={h} style={{padding:'10px 12px',borderRadius:10,background:`oklch(25% 0.08 ${h})`,border:`1px solid oklch(40% 0.15 ${h})`}}>
+                <div style={{width:'100%',height:28,borderRadius:6,background:`linear-gradient(135deg, oklch(72% 0.18 ${h}), oklch(72% 0.18 ${(h+40)%360}))`,marginBottom:6}}/>
+                <div style={{fontFamily:'"JetBrains Mono", monospace',fontSize:10,color:'oklch(75% 0.01 270)'}}>hue {h}°</div>
+              </div>
+            ))}
+          </div>
+          <div style={{fontSize:13,color:'oklch(75% 0.01 270)',lineHeight:1.5,textWrap:'pretty'}}>
+            Sidebar dots, goal-success gradients, presence tags, selection rings, streak flames — all derived via <span style={{fontFamily:'"JetBrains Mono", monospace',fontSize:12,color:'oklch(97% 0.01 270)'}}>oklch(L% C hue)</span> transforms. Lightness and chroma are fixed; only hue varies per project.
+          </div>
+        </div>
+      </DCSection>
+
+      <DCPostIt top={180} left={500} rotate={-3}>
+        Completion tap = the primary gesture. Checkbox fills in 120ms, strike draws in 220, +10 XP floats up. All springs. See spec §14.1.
+      </DCPostIt>
+      <DCPostIt top={320} left={1050} rotate={2} width={210}>
+        Realtime presence avatars + "3 here now". Cursors in the block editor stream over WS, 60ms smoothing.
+      </DCPostIt>
+      <DCPostIt top={1180} left={500} rotate={-4} width={220}>
+        The big moment: medallion is a shared element — it flies from the row into the success screen. Reduce-motion users get a crossfade.
+      </DCPostIt>
+      <DCPostIt top={1180} left={1050} rotate={3}>
+        Command palette: sections as you type. Actions, navigate, create. Works on mobile with a hardware keyboard too.
+      </DCPostIt>
+      <DCPostIt top={2090} left={500} rotate={-2} width={220}>
+        Token parser: <code>#project !p1 tomorrow 9am 🎯30</code> becomes chips inline. Under 2 seconds to capture.
+      </DCPostIt>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

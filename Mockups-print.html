@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Bloggy — Hi-fi mockups (print)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  html, body { margin:0; padding:0; background:#f0eee9; }
+  body { font-family: "Inter Tight", system-ui, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; color-adjust: exact; }
+  @font-face { font-family: 'Geist'; src: local('Inter Tight'); font-display: swap; }
+  @font-face { font-family: 'Geist Mono'; src: local('JetBrains Mono'); font-display: swap; }
+
+  .page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 48px 64px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    break-after: page;
+    break-inside: avoid;
+    page-break-after: always;
+    page-break-inside: avoid;
+  }
+  .page:last-child { break-after: auto; page-break-after: auto; }
+
+  .page-header {
+    width: 100%;
+    max-width: 900px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+  }
+  .page-header .eyebrow {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    color: rgba(60,50,40,0.55);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .page-header .title {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    color: rgba(40,30,20,0.9);
+  }
+  .page-header .sub {
+    font-size: 13px;
+    color: rgba(60,50,40,0.65);
+    max-width: 340px;
+    text-wrap: pretty;
+    text-align: right;
+  }
+
+  .phone-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    gap: 32px;
+  }
+  .phone-stage .note {
+    max-width: 220px;
+    background: #fef4a8;
+    padding: 14px 16px;
+    font-family: "Comic Sans MS", "Marker Felt", cursive;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #5a4a2a;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.08);
+    transform: rotate(-2deg);
+  }
+
+  .cover {
+    background: oklch(12% 0.01 270);
+    color: oklch(97% 0.01 270);
+    min-height: 100vh;
+    padding: 80px 64px;
+  }
+  .cover .eyebrow { font-family:"JetBrains Mono",monospace; font-size:11px; color:oklch(55% 0.01 270); letter-spacing:2px; text-transform:uppercase; margin-bottom:16px; }
+  .cover h1 { font-size: 56px; font-weight:700; letter-spacing:-1.3px; line-height:1.02; margin:0 0 20px; }
+  .cover h1 .grad { background:linear-gradient(135deg, oklch(72% 0.18 270), oklch(72% 0.18 320)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .cover .lede { font-size:17px; color:oklch(75% 0.01 270); max-width:680px; line-height:1.55; text-wrap:pretty; }
+  .cover .meta { display:flex; gap:10px; flex-wrap:wrap; margin-top:28px; }
+  .cover .chip { padding:5px 10px; border:1px solid oklch(26% 0.01 270); border-radius:999px; font-family:"JetBrains Mono",monospace; font-size:10px; color:oklch(75% 0.01 270); background:oklch(15% 0.01 270); }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  @media print {
+    html, body { background: #f0eee9; }
+    .page { padding: 40px 48px; }
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="mockups/_components.jsx"></script>
+<script type="text/babel" src="mockups/_screens.jsx"></script>
+
+<script type="text/babel" data-presets="env,react">
+const SCREENS = [
+  { Cmp: ScreenToday, idx:'01', title:'Today', sub:'Daily ring, streak flame, segmented control', note:'Completion tap is the primary gesture. Checkbox fills 120ms, strike draws 220ms, +10 XP floats up. See spec §14.1.' },
+  { Cmp: ScreenProject, idx:'02', title:'Project — List', sub:'Accent hue, realtime presence, view switcher', note:'Realtime presence avatars + "3 here now". Cursors stream over WS with 60ms smoothing.' },
+  { Cmp: ScreenTaskDetail, idx:'03', title:'Task detail', sub:'Block body, goal chip, sticky action bar', note:'Goal chip shows progress underline. Decrement is front-and-center in the action bar.' },
+  { Cmp: ScreenGoalSuccess, idx:'04', title:'Goal success', sub:'The hero moment — medallion, stats, continue', note:'The medallion is a shared element: it flies from the row into this screen. Reduce-motion users get a crossfade.' },
+  { Cmp: ScreenPalette, idx:'05', title:'Command palette', sub:'Linear-style, keyboard-first, mobile-compatible', note:'Sections as you type: Actions, Navigate, Create. ⌘K anywhere.' },
+  { Cmp: ScreenCapture, idx:'06', title:'Quick capture', sub:'Token parser, chip preview, under 2 seconds', note:'#project !p1 tomorrow 9am 🎯30 — parses live into chips under the input.' },
+  { Cmp: ScreenMe, idx:'07', title:'Me — Achievements', sub:'Level, XP ring, 40-slug achievement grid', note:'Opt-in to see; ambient otherwise. No coins, no leaderboards, no nagging.' },
+];
+
+function Cover() {
+  return (
+    <div className="page cover">
+      <div className="eyebrow">Briefing · v0.1 · April 2026</div>
+      <h1>Bloggy — hi-fi mockups<br/><span className="grad">Android · dark · Linear × Arc × Reminders.</span></h1>
+      <p className="lede">Seven key screens from the Bloggy briefing. Each phone frame is shown at native 412×892dp. Every project owns one accentHue — all contextual color derives from it.</p>
+      <div className="meta">
+        <span className="chip">Android-first</span>
+        <span className="chip">Dark-canonical</span>
+        <span className="chip">Flutter + Riverpod + Drift</span>
+        <span className="chip">Op-log + Yjs CRDT</span>
+        <span className="chip">~26-week v1.0</span>
+      </div>
+    </div>
+  );
+}
+
+function Page({ Cmp, idx, title, sub, note }) {
+  return (
+    <div className="page">
+      <div className="page-header">
+        <div>
+          <div className="eyebrow">Screen · {idx}</div>
+          <div className="title">{title}</div>
+        </div>
+        <div className="sub">{sub}</div>
+      </div>
+      <div className="phone-stage">
+        <div><Cmp/></div>
+        <div className="note">{note}</div>
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <div>
+      <Cover/>
+      {SCREENS.map((s,i) => <Page key={i} {...s}/>)}
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+
+// auto-print after fonts + Babel-compiled children mount
+(async () => {
+  try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch(e){}
+  // wait for mount
+  const waitMount = () => new Promise(r => {
+    const check = () => {
+      if (document.querySelectorAll('.page').length >= 8) r();
+      else setTimeout(check, 80);
+    };
+    check();
+  });
+  await waitMount();
+  await new Promise(r => setTimeout(r, 800));
+  window.print();
+})();
+</script>
+</body>
+</html>
